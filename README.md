@@ -695,16 +695,6 @@ Planned or scaffolded for extension:
 - richer deployment packaging
 - expanded automated tests
 
-## Documentation
-
-Additional project documentation is available in:
-
-- [docs/01_PROJECT_OVERVIEW.md](docs/01_PROJECT_OVERVIEW.md)
-- [docs/02_ARCHITECTURE.md](docs/02_ARCHITECTURE.md)
-- [docs/03_FOLDER_STRUCTURE.md](docs/03_FOLDER_STRUCTURE.md)
-- [docs/04_CODEBASE_GUIDE.md](docs/04_CODEBASE_GUIDE.md)
-- [docs/05_AGENT_INSTRUCTIONS.md](docs/05_AGENT_INSTRUCTIONS.md)
-
 ## Why This Project Matters
 
 This repository demonstrates more than the ability to call an LLM. It shows end-to-end system thinking:
