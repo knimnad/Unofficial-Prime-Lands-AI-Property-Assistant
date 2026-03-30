@@ -1,0 +1,59 @@
+# =============================================================================
+# PRIME LANDS REAL ESTATE - KNOWN FAQs
+# =============================================================================
+# These FAQs are pre-loaded into the semantic cache.
+# Run `cag_service.warm_faqs()` to generate responses for them.
+#
+# Benefits:
+# - Instant responses for common questions
+# - Semantic matching catches paraphrases
+# - Never expire (unlike history which has 24h TTL)
+# =============================================================================
+
+# Company General Information
+general:
+  - "What is Prime Lands?"
+  - "Where is Prime Lands located?"
+  - "How do I contact Prime Lands?"
+  - "What is the phone number of Prime Lands?"
+  - "What areas does Prime Lands operate in?"
+  - "How long has Prime Lands been in business?"
+
+# Properties & Listings
+properties:
+  - "What types of properties does Prime Lands offer?"
+  - "Does Prime Lands sell apartments?"
+  - "Are there houses for sale at Prime Lands?"
+  - "What land plots are available at Prime Lands?"
+  - "Does Prime Lands have luxury properties?"
+  - "What are the latest property listings?"
+
+# Pricing & Payments
+pricing:
+  - "What is the price range of properties at Prime Lands?"
+  - "Does Prime Lands offer payment plans?"
+  - "What are the payment options available?"
+  - "Can I get a bank loan through Prime Lands?"
+  - "Are there any installment options?"
+
+# Locations & Projects
+locations:
+  - "What projects does Prime Lands have in Colombo?"
+  - "Does Prime Lands have properties outside Colombo?"
+  - "What are the ongoing projects at Prime Lands?"
+  - "Where are Prime Lands developments located?"
+
+# Buying Process
+buying:
+  - "How do I buy a property from Prime Lands?"
+  - "What documents do I need to purchase a property?"
+  - "Can foreigners buy property from Prime Lands?"
+  - "What is the booking process?"
+  - "Can I visit a property before buying?"
+
+# Amenities & Features
+amenities:
+  - "What amenities are included in Prime Lands properties?"
+  - "Do Prime Lands properties have parking facilities?"
+  - "Are Prime Lands properties gated communities?"
+  - "Do the properties come with security features?"

@@ -1,0 +1,35 @@
+# Environment
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Data artifacts
+data/primelands_markdown/
+data/primelands_corpus.jsonl
+data/chunks_*.jsonl
+data/vectorstore/
+data/cag_cache/
+data/results/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Build
+dist/
+build/
+*.egg-info/
+.conda/
+
+# Local scratch files
+.tmp_*
+notebooks/1.40.0

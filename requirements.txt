@@ -1,0 +1,70 @@
+# Context Engineering - Mini Project 2 Dependencies
+# Prime Lands Real Estate Intelligence Platform
+# Python 3.10+
+# Install: pip install -r requirements.txt
+
+# ========================================
+# Core LLM and Embedding Services
+# ========================================
+langchain-groq>=0.1.0             # Groq LLM integration (llama-3.1-70b-versatile)
+langchain-huggingface>=0.0.3      # HuggingFace embeddings (Qwen3-Embedding-0.6B)
+openai>=1.12.0                    # OpenAI API (optional fallback provider)
+
+# ========================================
+# LangChain Ecosystem (Primary RAG Framework)
+# ========================================
+langchain>=0.1.0                  # Core LangChain framework
+langchain-core>=0.1.0             # Core abstractions (prompts, runnables, documents)
+langchain-community>=0.0.20       # Community integrations (BM25, ensemble retriever)
+langchain-openai>=0.0.5           # OpenAI LangChain integration (optional provider)
+langchain-qdrant>=0.1.0           # Qdrant vector store adapter for LangChain
+langchain-text-splitters>=0.2.0   # Text chunking utilities (semantic, fixed, sliding)
+
+# ========================================
+# ML / Embeddings / Reranking
+# ========================================
+torch>=2.1.0                      # PyTorch backend for local models
+transformers>=4.36.0              # HuggingFace transformers (model loading)
+sentence-transformers>=2.3.1      # CrossEncoder reranker (bge-reranker-v2-m3)
+tiktoken>=0.5.2                   # OpenAI tokenizer for token counting
+
+# ========================================
+# Vector Store and Retrieval
+# ========================================
+qdrant-client>=1.7.0              # Qdrant vector database client
+rank-bm25>=0.2.2                  # BM25 sparse retrieval for hybrid search
+
+# ========================================
+# Web Crawling and Content Extraction
+# ========================================
+playwright>=1.40.0                # Browser automation for JS-rendered sites
+beautifulsoup4>=4.12.0            # HTML parsing and cleanup
+markdownify>=0.11.6               # HTML to Markdown conversion
+lxml>=5.1.0                       # Fast XML/HTML processing
+nest-asyncio>=1.5.0               # Enable nested asyncio loops in Jupyter
+
+# ========================================
+# Configuration and Environment
+# ========================================
+python-dotenv>=1.0.0              # Load secrets from .env files
+pyyaml>=6.0                       # YAML config file support
+
+# ========================================
+# Data Analysis and Visualization
+# ========================================
+pandas>=2.2.0                     # Data manipulation and analysis
+numpy>=1.26.0                     # Numerical computing
+matplotlib>=3.8.0                 # Charts and visualizations in notebooks
+
+# ========================================
+# Jupyter and Interactive Development
+# ========================================
+jupyter>=1.0.0                    # Jupyter notebook server
+ipykernel>=6.29.0                 # IPython kernel for notebooks
+notebook>=7.0.0                   # Modern Jupyter notebook interface
+
+# ========================================
+# Utilities
+# ========================================
+requests>=2.31.0                  # HTTP requests for API calls
+tqdm>=4.66.0                      # Progress bars for long operations

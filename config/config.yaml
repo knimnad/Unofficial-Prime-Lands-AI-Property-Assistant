@@ -1,0 +1,207 @@
+# Configuration for Prime Lands Real Estate Intelligence Platform
+# Edit this file to customize behavior without changing code
+
+# ============================================================================
+# Provider Settings
+# ============================================================================
+provider:
+  # Which provider to use: "openrouter" (recommended), "groq", "openai"
+  # OpenRouter gives you access to ALL providers with one API key
+  default: groq
+  tier: strong
+
+  # OpenRouter base URL (used when provider is "openrouter")
+  openrouter_base_url: https://openrouter.ai/api/v1
+
+# ============================================================================
+# LLM Defaults
+# ============================================================================
+llm:
+  temperature: 0.0
+  max_tokens: 2000
+  streaming: false
+
+# ============================================================================
+# Embedding Settings
+# ============================================================================
+embedding:
+  provider: huggingface          # huggingface (local) | openrouter | openai | groq
+  tier: default
+  batch_size: 100
+  show_progress: false
+  # HuggingFace local settings
+  device: cuda                   # cpu | cuda | mps (using NVIDIA RTX 5060 Ti)
+  normalize_embeddings: true     # L2-normalise before storing in Qdrant
+
+# ============================================================================
+# Chunking Configuration
+# ============================================================================
+chunking:
+  # Fixed-size chunking
+  fixed:
+    chunk_size: 800
+    chunk_overlap: 100
+
+  # Semantic chunking (markdown heading-based)
+  semantic:
+    max_chunk_size: 1000
+    min_chunk_size: 200
+
+  # Sliding-window chunking
+  sliding:
+    window_size: 512
+    stride_size: 256
+
+  # Parent-child chunking
+  parent_child:
+    parent_size: 1200
+    child_size: 250
+    child_overlap: 50
+
+  # Late chunking (index-time base + query-time split)
+  late:
+    base_size: 1000
+    split_size: 300
+    context_window: 150
+
+# ============================================================================
+# Retrieval Configuration
+# ============================================================================
+retrieval:
+  top_k: 4                         # final chunks sent to LLM after reranking
+  similarity_threshold: 0.7
+
+  # Hybrid retrieval settings
+  hybrid:
+    bm25_top_k: 10                 # BM25 candidates before RRF
+    dense_top_k: 10                # Qdrant dense candidates before RRF
+    rrf_k: 60                      # RRF constant (higher = smoother ranks)
+    ensemble_weights: [0.25, 0.75] # [bm25_weight, dense_weight]
+    reranker_model: BAAI/bge-reranker-v2-m3   # cross-encoder reranker
+    reranker_top_n: 4              # chunks kept after reranking (= top_k)
+
+# ============================================================================
+# Qdrant Vector Store
+# ============================================================================
+qdrant:
+  # Connection mode: "local" (embedded, no server) | "server" (requires running Qdrant)
+  # Use "local" for development — vectors stored in data/vectorstore/ on disk.
+  # Switch to "server" when running a Qdrant Docker container or Qdrant Cloud.
+  mode: local
+  # Collection names for each chunking strategy
+  collections:
+    semantic: primelands_semantic
+    fixed: primelands_fixed
+    sliding: primelands_sliding
+    parent_child: primelands_parent_child
+    late: primelands_late
+  # Embedding dimensions (text-embedding-3-large = 3072, Qwen3-Embedding-0.6B = 1024)
+  vector_size: 1024
+  # Distance metric: cosine | euclid | dot
+  distance: cosine
+
+# ============================================================================
+# CAG (Cache-Augmented Generation) — Semantic Cache
+# ============================================================================
+cag:
+  cache_ttl: 86400
+  max_cache_size: 1000
+  similarity_threshold: 0.90
+  history_ttl_hours: 24
+
+# ============================================================================
+# CRAG (Corrective RAG)
+# ============================================================================
+crag:
+  confidence_threshold: 0.6
+  expanded_k: 8
+
+# ============================================================================
+# Crawling Configuration — https://www.primelands.lk
+# ============================================================================
+crawling:
+  base_url: https://www.primelands.lk
+
+  # Depth 0: homepage
+  # Depth 1: category listing pages (/land/en, /house/en, etc.) + pagination (?page=N)
+  # Depth 2: individual property detail pages (/land/PROPERTY-NAME/en)  ← richest data
+  # Depth 3: "We Also Recommend" cross-links (new properties not found via category pages)
+  max_depth: 3
+
+  delay_seconds: 2.0
+
+  # Keep this high to avoid early cutoff. Crawl stops naturally when queue is exhausted.
+  max_pages: 5000
+
+  exclude_patterns:
+    # Auth / admin
+    - /login
+    - /admin
+    - /wp-admin
+    - /wp-login
+    - /cart
+    - /checkout
+    - /my-account
+    - /kyc
+    - /careers
+    # Legal boilerplate (low RAG value)
+    - /privacy-policy
+    - /terms-and-conditions
+    - /disclaimer
+    # Non-English language duplicates
+    - /sin
+    - /tam
+    # Interactive / media only
+    - /virtual-tour
+
+  # Property metadata fields to extract from each listing page
+  property_fields:
+    - property_id
+    - title
+    - address
+    - price
+    - bedrooms
+    - bathrooms
+    - sqft
+    - amenities
+    - agent
+
+# ============================================================================
+# Paths (relative to project root)
+# ============================================================================
+paths:
+  data_dir: data
+  vector_dir: data/vectorstore
+  markdown_dir: data/primelands_markdown
+  corpus_file: data/primelands_corpus.jsonl
+  cache_dir: data/cag_cache
+  results_dir: data/results
+  logs_dir: logs
+
+# ============================================================================
+# Evaluation — Performance Arena (Part 4)
+# ============================================================================
+evaluation:
+  chunking_queries: 10
+  cag_queries: 100
+  crag_queries: 20
+  output_files:
+    chunking_comparison: data/results/chunking_comparison.csv
+    cag_stats: data/results/cag_stats.json
+    crag_impact: data/results/crag_impact.csv
+
+# ============================================================================
+# Logging
+# ============================================================================
+logging:
+  enabled: true
+  level: INFO
+  log_tokens: true
+  log_latency: true
+
+# ============================================================================
+# Required Environment Variables (set in .env file, NEVER here)
+# ============================================================================
+#   OPENROUTER_API_KEY  — if using openrouter provider
+#   OPENAI_API_KEY      — if using openai provider directly
+#   GROQ_API_KEY        — if using groq provider
