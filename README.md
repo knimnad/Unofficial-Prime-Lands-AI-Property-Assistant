@@ -1,5 +1,11 @@
 # Unofficial Prime Lands AI Property Assistant
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![LangChain](https://img.shields.io/badge/LangChain-LCEL-1C3C3C)](https://www.langchain.com/)
+[![Qdrant](https://img.shields.io/badge/Qdrant-Vector%20DB-DC244C)](https://qdrant.tech/)
+[![Hybrid Retrieval](https://img.shields.io/badge/Retrieval-BM25%20%2B%20Dense%20%2B%20RRF-blue)](#retrieval-design)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 Unofficial Prime Lands real estate intelligence platform built around crawling, multi-strategy chunking, hybrid retrieval, Retrieval-Augmented Generation, semantic caching, corrective retrieval, and benchmark-driven evaluation.
 
 This repository is a full end-to-end context engineering project, not just a chatbot demo. It covers the complete pipeline from public website acquisition to chunking experiments, Qdrant indexing, hybrid retrieval, routed answer generation, and retrieval-focused benchmarking.
